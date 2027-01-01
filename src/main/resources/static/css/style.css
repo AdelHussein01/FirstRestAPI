@@ -1,0 +1,302 @@
+/* ==========================
+   General styles
+========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+.container {
+    width: 96%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================
+   Header
+========================== */
+
+.header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 18px 0;
+    margin-bottom: 16px;
+}
+
+.header h1 {
+    margin: 0 0 4px;
+    font-size: 25px;
+}
+
+.header p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+/* ==========================
+   Dashboard layout
+========================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+/* ==========================
+   Cards
+========================== */
+
+.card {
+    min-width: 0;
+    background-color: white;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #1e3a8a;
+}
+
+/* ==========================
+   Forms and inputs
+========================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+button {
+    width: fit-content;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.delete-button {
+    background-color: #dc2626;
+}
+
+.delete-button:hover {
+    background-color: #b91c1c;
+}
+
+/* ==========================
+   Product list
+========================== */
+
+.product-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background-color: #f8fafc;
+    font-size: 13px;
+}
+
+.product-id {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.product-name {
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.empty-message {
+    color: #94a3b8;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* ==========================
+   API responses
+========================== */
+
+.api-response {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+}
+
+.api-response h3 {
+    margin: 0 0 7px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.api-response .status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 7px;
+    font-weight: bold;
+}
+
+.status-code {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-success {
+    color: #15803d;
+    background-color: #dcfce7;
+}
+
+.status-error {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+.status-connection {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.status-message {
+    color: #334155;
+    font-size: 12px;
+}
+
+.api-response .result {
+    max-height: 100px;
+    min-height: 0;
+    margin: 0;
+    padding: 9px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+    background-color: #eaf0f8;
+    color: #334155;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+}
+
+/* ==========================
+   Footer
+========================== */
+
+footer {
+    padding: 10px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* ==========================
+   Responsive design
+========================== */
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    .header {
+        padding: 15px 0;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .product-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
