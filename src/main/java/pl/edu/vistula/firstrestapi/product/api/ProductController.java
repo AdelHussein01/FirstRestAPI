@@ -74,9 +74,17 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Delete item")
+    @Operation(summary = "Delete product by id")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @DeleteMapping
+    @Operation(summary = "Delete all products and reset the database")
+    public ResponseEntity<Void> reset() {
+        service.reset();
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

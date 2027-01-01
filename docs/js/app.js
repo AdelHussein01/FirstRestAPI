@@ -1,4 +1,3 @@
-//const API_URL = "/products";
 const API_URL = "https://firstrestapi-dzdr.onrender.com/products";
 
 // Forms and buttons
@@ -8,6 +7,8 @@ const updateForm = document.getElementById("updateForm");
 const deleteForm = document.getElementById("deleteForm");
 
 const getAllButton = document.getElementById("getAllButton");
+const resetDatabaseButton = document.getElementById("resetDatabaseButton");
+
 const productList = document.getElementById("productList");
 
 // Hide all previous responses and clear the product list
@@ -58,7 +59,7 @@ async function sendRequest(url, options = {}, responseContainerId, successMessag
         displayResponse(
             responseContainerId,
             "N/A",
-            "Could not connect to the backend. Make sure Spring Boot is running.",
+            "Could not connect to the backend. Make sure the backend is available.",
             null,
             "connection"
         );
@@ -281,5 +282,44 @@ deleteForm.addEventListener("submit", async (event) => {
 
     } catch (error) {
         console.error("Delete product error:", error);
+    }
+});
+
+// ==========================
+// Reset Database
+// ==========================
+
+resetDatabaseButton.addEventListener("click", async () => {
+
+    const confirmed = window.confirm(
+        "WARNING: This will permanently delete ALL products from the shared database.\n\nAre you sure you want to continue?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    hideAllResponses();
+
+    resetDatabaseButton.disabled = true;
+
+    try {
+        await sendRequest(
+            API_URL,
+            {
+                method: "DELETE"
+            },
+            "resetResponse",
+            "Database reset successfully. All products have been deleted."
+        );
+
+        productList.innerHTML =
+            '<p class="empty-message">Database is empty. You can start creating products.</p>';
+
+    } catch (error) {
+        console.error("Database reset error:", error);
+
+    } finally {
+        resetDatabaseButton.disabled = false;
     }
 });

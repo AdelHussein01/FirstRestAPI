@@ -106,15 +106,31 @@
         <section class="card">
             <h2>All Products</h2>
 
-            <button type="button" id="getAllButton">
-                Get All Products
-            </button>
+            <div class="product-actions">
+                <button type="button" id="getAllButton">
+                    Get All Products
+                </button>
+
+                <button
+                        type="button"
+                        id="resetDatabaseButton"
+                        class="reset-button"
+                >
+                    Reset Database
+                </button>
+            </div>
 
             <div id="productList" class="product-list">
                 <p class="empty-message">Products will appear here.</p>
             </div>
 
             <div id="getAllResponse" class="api-response" hidden>
+                <h3>API Response</h3>
+                <p class="status"></p>
+                <pre class="result"></pre>
+            </div>
+
+            <div id="resetResponse" class="api-response" hidden>
                 <h3>API Response</h3>
                 <p class="status"></p>
                 <pre class="result"></pre>

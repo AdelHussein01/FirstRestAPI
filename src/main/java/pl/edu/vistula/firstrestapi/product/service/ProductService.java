@@ -1,5 +1,6 @@
 package pl.edu.vistula.firstrestapi.product.service;
 
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import pl.edu.vistula.firstrestapi.product.api.request.UpdateProductRequest;
 import pl.edu.vistula.firstrestapi.product.api.response.ProductResponse;
@@ -14,10 +15,14 @@ import java.util.List;
 public class ProductService {
 
     private final ProductRepository repository;
+    private final JdbcTemplate jdbcTemplate;
     private final ProductMapper mapper = new ProductMapper();
 
-    public ProductService(ProductRepository repository) {
+    public ProductService(
+            ProductRepository repository,
+            JdbcTemplate jdbcTemplate) {
         this.repository = repository;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     public Product create(Product product) {
@@ -52,5 +57,13 @@ public class ProductService {
                 .orElseThrow(ProductExceptionSupplier.productNotFound(id));
 
         repository.deleteById(product.getId());
+    }
+
+    public void reset() {
+        repository.deleteAllInBatch();
+
+        jdbcTemplate.execute(
+                "ALTER TABLE products ALTER COLUMN id RESTART WITH 1"
+        );
     }
 }

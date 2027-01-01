@@ -138,6 +138,20 @@ button:disabled {
     background-color: #b91c1c;
 }
 
+.reset-button {
+    background-color: #991b1b;
+}
+
+.reset-button:hover {
+    background-color: #7f1d1d;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 /* ==========================
    Product list
 ========================== */
@@ -293,6 +307,10 @@ footer {
 
     button {
         width: 100%;
+    }
+
+    .product-actions {
+        flex-direction: column;
     }
 
     .product-item {
