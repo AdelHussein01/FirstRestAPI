@@ -1,4 +1,5 @@
-const API_URL = "/products";
+//const API_URL = "/products";
+const API_URL = "https://firstrestapi-dzdr.onrender.com/products";
 
 // Forms and buttons
 const createForm = document.getElementById("createForm");
